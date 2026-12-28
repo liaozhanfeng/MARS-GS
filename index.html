@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MARS-GS reconstructs hand–object interactions from calibrated multiview video, recovering geometry and appearance across diffuse, reflective, and transparent materials.">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta property="og:title" content="MARS-GS: Material-aware Reconstruction of Hand–Object Interaction Scenes at Scale">
+  <meta property="og:description" content="Material-aware surface reconstruction and a large-scale 4D hand–object interaction dataset.">
+  <meta property="og:image" content="assets/teaser.webp">
+  <title>MARS-GS | Material-aware Reconstruction of Hand–Object Interaction Scenes at Scale</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="project.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="site-bar">
+    <div class="wrap bar-content">
+      <a class="brand" href="#top">MARS<span>–GS</span></a>
+      <nav aria-label="Project sections">
+        <a class="nav-wide" href="#motivation">Motivation</a>
+        <a class="nav-wide" href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#dataset">Dataset</a>
+        <a class="nav-wide" href="#citation">Citation</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="wrap hero">
+    <div class="project-mark" aria-hidden="true">MARS<span>–GS</span></div>
+    <h1>Material-aware Reconstruction of<br class="title-break"> Hand–Object Interaction Scenes at Scale</h1>
+    <div class="byline" aria-label="Authors">
+      <span>Zhanfeng Liao<sup>1</sup></span>
+      <span>Zhixi Wang<sup>1</sup></span>
+      <span>Guoqing Zheng<sup>2</sup></span>
+      <span>Yunqi Gao<sup>3</sup></span>
+      <span>Chenghong Li<sup>1</sup></span>
+      <span>Hanzhang Tu<sup>1</sup></span>
+      <span class="byline-break" aria-hidden="true"></span>
+      <span>Keli Yan<sup>4</sup></span>
+      <span>Jiajun Zhang<sup>1</sup></span>
+      <span>Hongwen Zhang<sup>5</sup></span>
+      <span>Wei Min<sup>4</sup></span>
+      <span>Yebin Liu<sup>1,*</sup></span>
+    </div>
+    <div class="affiliations" aria-label="Affiliations">
+      <span><sup>1</sup> Tsinghua University</span>
+      <span><sup>2</sup> University of Chinese Academy of Sciences</span>
+      <span><sup>3</sup> Central China Normal University</span>
+      <span><sup>4</sup> ShadowAI</span>
+      <span><sup>5</sup> Beijing Normal University</span>
+    </div>
+    <div class="institution-marks" aria-hidden="true">
+      <img src="assets/institutions/tsinghua.png" width="474" height="160" alt="">
+      <img src="assets/institutions/ucas.png" width="398" height="76" alt="">
+      <img src="assets/institutions/ccnu-cn.png" width="289" height="77" alt="">
+      <img src="assets/institutions/shadowai.png" width="462" height="160" alt="">
+      <img src="assets/institutions/bnu.png" width="727" height="160" alt="">
+    </div>
+    <p class="author-note"><sup>*</sup> Corresponding author: Yebin Liu</p>
+    <div class="paper-links">
+      <a class="pill primary" href="assets/mars-gs-paper.pdf" target="_blank" rel="noopener">Paper <small>PDF</small></a>
+      <a class="pill" href="#supplementary-video">Supplementary videos</a>
+      <a class="pill" href="#citation">BibTeX</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="task-reel" aria-label="Reconstructed hand–object interactions">
+      <div class="clip-grid">
+        <a class="clip" href="#rollouts" data-task="kitchen-rack" aria-label="View full comparison: A crowded work surface">
+          <video muted loop playsinline preload="none" poster="assets/preview-kitchen-rack.webp" data-src="assets/preview-kitchen-rack.mp4" aria-hidden="true"></video>
+          <span>A crowded work surface</span>
+        </a>
+        <a class="clip" href="#rollouts" data-task="fruit-sorting" aria-label="View full comparison: A bowl and two trays">
+          <video muted loop playsinline preload="none" poster="assets/preview-fruit-sorting.webp" data-src="assets/preview-fruit-sorting.mp4" aria-hidden="true"></video>
+          <span>A bowl and two trays</span>
+        </a>
+        <a class="clip" href="#rollouts" data-task="tea-service" aria-label="View full comparison: Small objects on a dark mat">
+          <video muted loop playsinline preload="none" poster="assets/preview-tea-service.webp" data-src="assets/preview-tea-service.mp4" aria-hidden="true"></video>
+          <span>Small objects on a dark mat</span>
+        </a>
+        <a class="clip" href="#rollouts" data-task="laboratory-tubes" aria-label="View full comparison: Tools and small parts">
+          <video muted loop playsinline preload="none" poster="assets/preview-laboratory-tubes.webp" data-src="assets/preview-laboratory-tubes.mp4" aria-hidden="true"></video>
+          <span>Tools and small parts</span>
+        </a>
+        <a class="clip" href="#rollouts" data-task="shoelace-tying" aria-label="View full comparison: Footwear on the table">
+          <video muted loop playsinline preload="none" poster="assets/preview-shoelace-tying.webp" data-src="assets/preview-shoelace-tying.mp4" aria-hidden="true"></video>
+          <span>Footwear on the table</span>
+        </a>
+      </div>
+      <div class="reel-note">
+        <p>Gaussian renderings of captured tasks. <a href="#rollouts">View mesh and RGB comparisons</a></p>
+        <button id="preview-toggle" class="text-button" type="button" hidden>Pause previews</button>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Project highlights">
+      <p>MARS-GS recovers a single physical surface for geometry supervision and mesh extraction, even where reflections and transmission complicate the image evidence.</p>
+      <dl class="highlights">
+        <div><dt>5,200+</dt><dd>Recorded interaction sequences</dd><dd>Over 100 hours of recordings</dd></div>
+        <div><dt>87.02<span>%</span></dt><dd>Surface F1 on Shiny Blender</dd><dd>Ref-DGS: 83.79%</dd></div>
+        <div><dt>58.76<span>%</span></dt><dd>Surface F1 on TRADE</dd><dd>RT-Splatting: 49.57%</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="motivation" aria-labelledby="motivation-title">
+      <h2 id="motivation-title">Why material matters for reconstruction</h2>
+      <p>Glass can reveal the background instead of its own surface. Reflections on metal can look like extra geometry, and fine structures such as wires and rods can disappear under strong normal regularization. All three occur in the same hand–object scenes.</p>
+      <figure class="research-figure">
+        <a href="assets/teaser.webp" target="_blank" rel="noopener">
+          <img src="assets/teaser.webp" loading="lazy" decoding="async" alt="Multiview inputs, reconstructed hand–object scenes, and close-ups of metallic, specular, transparent, and thin surfaces.">
+        </a>
+        <figcaption><strong>Reconstruction across tasks and materials.</strong> The same framework produces scene meshes, novel views, and aligned interaction annotations.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>Learning from human manipulation calls for detailed geometry across tasks, objects, and materials. MARS-GS reconstructs interaction scenes directly from calibrated multiview recordings. It separates optical attenuation from geometric occupancy and gives reflection features independent spatial parameters, so that geometric supervision and mesh extraction use the same occupied surface.</p>
+      <p>Cross-view agreement and material masks determine where normal priors are reliable. Depth anchors and multiview constraints help preserve fine geometry. The framework supports a 4D dataset of over 5,200 sequences and 750 objects with per-frame geometry, 2D and 3D instance masks, and aligned MANO hands and SMPL-X bodies.</p>
+    </section>
+
+    <section class="section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Method</h2>
+      <p>Physical Gaussians define the surface. Optical opacity controls transmission, while independent reflection Gaussians model reflected appearance.</p>
+      <figure class="research-figure">
+        <a href="assets/mars-gs-pipeline-slide1-original-fonts.pdf" target="_blank" rel="noopener" aria-label="Open the pipeline PDF at full size">
+          <img src="assets/pipeline-slide1-original-fonts.webp" width="2289" height="867" loading="lazy" decoding="async" alt="MARS-GS pipeline from calibrated images to physical and reflection Gaussians, region-aware supervision, and mesh extraction.">
+        </a>
+        <figcaption><strong>MARS-GS pipeline.</strong> Multiview silhouettes initialize transparent shells. Cross-view checks select teacher normals, and depth anchors support thin structures. Meshes are extracted by fusing geometric depths.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <h3>Surface reconstruction benchmarks</h3>
+      <div class="table-frame">
+        <table>
+          <caption class="visually-hidden">MARS-GS surface reconstruction F1 and the best baseline on six benchmarks</caption>
+          <thead><tr><th scope="col">Benchmark</th><th scope="col">Best baseline F1</th><th scope="col">MARS-GS F1</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DTU</th><td>92.53%</td><td>92.76%</td></tr>
+            <tr><th scope="row">Tanks and Temples</th><td>57.53%</td><td>58.02%</td></tr>
+            <tr><th scope="row">Shiny Blender</th><td>83.79%</td><td>87.02%</td></tr>
+            <tr><th scope="row">GlossyReal</th><td>49.31%</td><td>52.81%</td></tr>
+            <tr><th scope="row">TRADE</th><td>49.57%</td><td>58.76%</td></tr>
+            <tr><th scope="row">Dex-NeRF</th><td>68.45%</td><td>70.08%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">F1 is reported at each benchmark’s evaluation threshold. Baseline names and Chamfer distances are listed in the paper.</p>
+
+      <div class="subheading">
+        <h3>Mesh and normal comparisons</h3>
+        <div class="switcher" role="group" aria-label="Comparison figure">
+          <button type="button" data-comparison="main" aria-pressed="true">Paper comparison</button>
+          <button type="button" data-comparison="extra" aria-pressed="false">Additional scenes</button>
+          <button type="button" data-comparison="shell" aria-pressed="false">Transparent-shell ablation</button>
+        </div>
+      </div>
+      <figure class="research-figure comparison">
+        <a id="comparison-link" href="assets/comparison.webp" target="_blank" rel="noopener" aria-label="Open the selected comparison at full size">
+          <img id="comparison-image" src="assets/comparison.webp" loading="lazy" decoding="async" alt="Input images, reconstructed meshes, and normal-map close-ups from MARS-GS and five baseline methods.">
+        </a>
+        <figcaption id="comparison-caption" aria-live="polite">Mesh and normal comparisons across thin structures, reflective objects, and transparent surfaces.</figcaption>
+      </figure>
+
+      <div class="rollouts" id="rollouts">
+        <h3>Hand–object interaction sequences</h3>
+        <div class="switcher task-switcher" role="group" aria-label="Interaction sequence">
+          <button type="button" data-task="kitchen-rack" aria-pressed="true">A crowded work surface</button>
+          <button type="button" data-task="fruit-sorting" aria-pressed="false">A bowl and two trays</button>
+          <button type="button" data-task="tea-service" aria-pressed="false">Small objects on a dark mat</button>
+          <button type="button" data-task="laboratory-tubes" aria-pressed="false">Tools and small parts</button>
+          <button type="button" data-task="shoelace-tying" aria-pressed="false">Footwear on the table</button>
+        </div>
+        <figure class="sequence">
+          <video id="sequence-video" controls muted playsinline preload="none" poster="assets/kitchen-rack.webp" aria-label="A crowded work surface. Reconstructed mesh on the left and Gaussian RGB rendering on the right.">
+            <source src="assets/kitchen-rack.mp4" type="video/mp4">
+            <a href="assets/kitchen-rack.mp4">Download the comparison</a>
+          </video>
+          <figcaption>
+            <span><strong>Left</strong> Mesh</span>
+            <span id="sequence-name" aria-live="polite">A crowded work surface</span>
+            <span><strong>Right</strong> Gaussian RGB</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="supplementary" id="supplementary-video" aria-labelledby="supplementary-video-title">
+        <h3 id="supplementary-video-title">Supplementary videos</h3>
+        <div class="switcher task-switcher" id="supplementary-switcher" role="group" aria-label="Supplementary video clips" hidden>
+          <button type="button" data-supplementary="segmentation-2d" aria-controls="supplementary-player" aria-pressed="true">2D segmentation</button>
+          <button type="button" data-supplementary="segmentation-3d" aria-controls="supplementary-player" aria-pressed="false">3D segmentation</button>
+          <button type="button" data-supplementary="body-hand-fitting" aria-controls="supplementary-player" aria-pressed="false">SMPL-X &amp; MANO</button>
+          <button type="button" data-supplementary="egocentric" aria-controls="supplementary-player" aria-pressed="false">Egocentric rendering</button>
+        </div>
+        <figure class="supplementary-figure">
+          <video id="supplementary-player" controls playsinline preload="none" width="1600" height="856"
+            poster="assets/supp-segmentation-2d.webp" aria-label="2D object segmentation" aria-describedby="supplementary-caption">
+            <source src="assets/supp-segmentation-2d.mp4" type="video/mp4">
+            <a id="supplementary-download" href="assets/supp-segmentation-2d.mp4">Open the video</a>
+          </video>
+          <figcaption id="supplementary-caption" aria-live="polite">Object instance masks overlaid on the input camera views, with close-ups of hand–object interactions.</figcaption>
+        </figure>
+        <noscript>
+          <p class="caption"><a href="assets/supp-segmentation-3d.mp4">3D segmentation</a> · <a href="assets/supp-body-hand-fitting.mp4">SMPL-X and MANO</a> · <a href="assets/supp-egocentric.mp4">Egocentric rendering</a></p>
+        </noscript>
+      </section>
+    </section>
+
+    <section class="section" id="dataset" aria-labelledby="dataset-title">
+      <h2 id="dataset-title">Dataset</h2>
+      <p>Over 5,200 sequences cover more than 750 objects across 17 scene categories. External rigs with 69 or 80 calibrated cameras record at 30 fps, with trigger-based synchronization below 15 ms.</p>
+      <p>Selected sequences include two synchronized 2K head-mounted fisheye views with per-frame calibration. Dataset annotations include 2D and 3D instance masks, per-frame meshes, Gaussian representations, and fitted MANO and SMPL-X models. <a href="#supplementary-video">Watch the annotations and egocentric renders</a>.</p>
+      <figure class="research-figure">
+        <a href="assets/dataset.webp" target="_blank" rel="noopener">
+          <img src="assets/dataset.webp" loading="lazy" decoding="async" alt="Dataset examples from everyday and laboratory activities and an overview of scene categories.">
+        </a>
+        <figcaption><strong>Dataset coverage.</strong> Representative interactions and the distribution of recorded objects and scene categories.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="citation" aria-labelledby="citation-title">
+      <div class="subheading">
+        <h2 id="citation-title">Citation</h2>
+        <button class="pill compact" id="copy-citation" type="button" hidden>Copy BibTeX</button>
+      </div>
+      <pre class="bibtex" tabindex="0"><code id="bibtex">@misc{liao2026marsgs,
+  title  = {{MARS-GS}: Material-aware Reconstruction of Hand--Object Interaction Scenes at Scale},
+  author = {Liao, Zhanfeng and Wang, Zhixi and Zheng, Guoqing and Gao, Yunqi and
+            Li, Chenghong and Tu, Hanzhang and Yan, Keli and Zhang, Jiajun and
+            Zhang, Hongwen and Min, Wei and Liu, Yebin},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://mars-gs-research.blossomingswift512.chatgpt.site/}
+}</code></pre>
+      <p id="copy-status" class="visually-hidden" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="brand" href="#top">MARS<span>–GS</span></a>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
